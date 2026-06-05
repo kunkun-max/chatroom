@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/chat?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: hina
+    password: hina
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: 18081
+
+jwt:
+  secret: 6Z8xQ3eR9tY1iU7oP4aS8dF2gH9jK6lM3nB7vC2xZ5qW9eR2tG5bN8mK1jF3hD8sG4vE1uY6wQ9eR6tY4iU9oP1aS7dF5gH2jK8lM1nB9vC4xZ3qW8eR5tG2bN9mK3jF6hD4sG7vE9uY1wQ6eR3tY5iU4oP8aS2dF5gH9jK1lM8nB5vC3xZ4qW7eR9tG6bN3mK8jF4hD7sG1vE3uY9wQ1eR6tY5iU8oP2aS6dF9gH4jK7lM2nB6vC9xZ1qW4eR8tG3bN6mK2jF7hD5sG8vE2uY5wQ4eR1tY8iU3oP9aS4dF6gH1jK9lM5nB3vC6xZ8qW1eR5tG7bN2mK4jF9hD1sG3vE8uY2wQ7eR4tY6iU1oP5aS3dF8gH6jK4lM9nB1vC8xZ2qW6eR3tG9bN4mK7jF2hD6sG1vE5uY8wQ3eR9tY1iU7oP4aS8dF2gH9jK6lM3nB7vC2xZ5qW9eR2tG5bN8mK1jF3hD8sG4vE1uY6wQ
+  expiration: 86400000
+  token-header: Authorization
+  token-prefix: Bearer
+
+file:
+  upload-path: ./uploads
+  access-url: /uploads/
+  max-image-size-bytes: 5242880
+  min-free-space-bytes: 8589934592
+  retention-days: 90
+  cleanup-cron: "0 15 4 * * *"
